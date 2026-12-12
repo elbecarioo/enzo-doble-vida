@@ -2,7 +2,7 @@
    PERSONALIZA EL JUEGO AQUÍ. No hace falta tocar nada más.
    ============================================================ */
 const CONFIG = {
-  nombre: 'Enzo',
+  nombre: 'Titochape',
   canal: 'TITOCHAPE',
 
   // Portada del menú: 'periodico' o 'calle'
@@ -20,7 +20,7 @@ const CONFIG = {
   ],
 
   // Mensaje del final. La primera línea sale en grande. CÁMBIALO por tus palabras.
-  mensajeFinal: ['PARA ENZO', 'Por cada noche en la que encendiste la pantalla', 'y, sin saberlo, nos alegraste el día.', 'Este caso queda cerrado.', 'El directo, por suerte, no.'],
+  mensajeFinal: ['PARA TITOCHAPE', 'Por cada noche en la que encendiste la pantalla', 'y, sin saberlo, nos alegraste el día.', 'Este caso queda cerrado.', 'El directo, por suerte, no.'],
 
   imagenes: {
     e_frente: 'assets/enzo_frente.webp', e_lado: 'assets/enzo_lado.webp', e_espalda: 'assets/enzo_espalda.webp',
