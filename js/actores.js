@@ -35,7 +35,7 @@ chibiOut = (c, S, x, y, sc, dir, ph, mv, t) => {
   const g = sin(t * .5 + id.length * 2) > .75 ? abs(sin(t * 3)) * .5 : 0; brazos(c, ar, .05 + br * .05 + g, -.05 - br * .05); c.drawImage(im, 0, 0, im.width, 546, 0, 0, im.width, 546);
   c.translate(45, 34); rostro(c, id, t, D.on && D.who === id && D.talk, D.who === id ? D.mood : '', look, 0); c.restore(); c.restore();
 };
-/* Enzo de frente con brazos y parpadeo propios; de lado y de espaldas usa tus vistas */
+/* Titochape de frente con brazos y parpadeo propios; de lado y de espaldas usa tus vistas */
 const _enzo = enzoSprite;
 enzoSprite = (c, x, y, h, dir, ph, mv, t) => {
   const im = IMG.n_enzo, ar = IMG.n_enzo_b; if (dir !== 'd' || !im || !ar) return _enzo(c, x, y, h, dir, ph, mv, t);

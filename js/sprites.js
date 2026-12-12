@@ -1,4 +1,4 @@
-/* Da vida a las ilustraciones: Enzo por piezas, contorno de cómic para vecinos y planos con cámara. */
+/* Da vida a las ilustraciones: Titochape por piezas, contorno de cómic para vecinos y planos con cámara. */
 Object.assign(CAST, {
   carmen: Object.assign(CAST.carmen, {}),
   julian: { n: 'Don Julián', col: '#7a5a2e', p: 150, skin: '#e5ab86', sh: '#b97a58', hair: '#cfc8bf', hl: '#fff', style: 'calvo', coat: '#5d6b4a', cd: '#414c33', shirt: '#e9dfc8', eye: '#4a5a3a', mus: 1, old: 1 },
@@ -9,7 +9,7 @@ Object.assign(CAST, {
 });
 
 let _osc; function oscuro(im) { if (!_osc) { _osc = mk(im.width, im.height); const k = _osc.getContext('2d'); k.drawImage(im, 0, 0); k.globalCompositeOperation = 'source-atop'; k.fillStyle = 'rgba(0,0,0,.42)'; k.fillRect(0, 0, im.width, im.height); } return _osc; }
-/* ---- Enzo andando: torso y piernas por separado ---- */
+/* ---- Titochape andando: torso y piernas por separado ---- */
 function enzoSprite(c, x, y, h, dir, ph, mv, t) {
   const im = IMG[{ u: 'e_espalda', d: 'e_frente', l: 'e_lado', r: 'e_lado' }[dir]]; if (!im) return;
   const s = h / im.height, w = im.width * s, side = dir === 'l' || dir === 'r', hip = .79, br = mv ? 0 : sin(t * 2.1) * .008, bob = mv ? -abs(sin(ph)) * h * .028 : 0;

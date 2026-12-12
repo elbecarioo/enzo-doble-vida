@@ -90,7 +90,7 @@ function city(c, t, o = {}) {
   rain(c, t);
 }
 
-/* ---------- Enzo de espaldas ---------- */
+/* ---------- Titochape de espaldas ---------- */
 function heroBack(c, x, y, s, t) {
   if (IMG.e_espalda) { const h = 262 * s; enzoSprite(c, x, y, h, 'u', 0, false, t); return; }
   c.save(); c.translate(x, y); c.scale(s, s); const b = sin(t * 1.5) * 2, w = i => sin(t * 2.3 + i * .9) * (5 + i * 2.2);
@@ -264,5 +264,5 @@ function phoneShot(c, t) {
 function titleShot(c, t) {
   c.fillStyle = '#04040d'; c.fillRect(0, 0, W, H); const p = clamp(t / 2.2), f = t > 2.3 ? 1 : .55 + .2 * sin(t * 40); glow(c, 640, 290, 620, '229,48,60', .3 * p);
   c.save(); c.translate(640, 270); const s = 1.6 + t * .025, w = 1 - .1 * Math.max(0, sin(t * 2.4)); c.scale(s * w, s); neon(c, mothPath, '229,48,60', f, ease(p), 4.5); c.restore();
-  if (t > 2.3) { const k = outB((t - 2.3) * 2); c.save(); c.translate(640, 575); c.scale(lerp(1.5, 1, k), lerp(1.5, 1, k)); neonText(c, 'ENZO', 0, 0, '900 128px Impact,"Arial Narrow Bold",sans-serif', '75,227,255', clamp((t - 2.3) * 4)); c.restore(); } rain(c, t, 120, W, H, .16);
+  if (t > 2.3) { const k = outB((t - 2.3) * 2); c.save(); c.translate(640, 575); c.scale(lerp(1.5, 1, k), lerp(1.5, 1, k)); neonText(c, 'TITOCHAPE', 0, 0, '900 128px Impact,"Arial Narrow Bold",sans-serif', '75,227,255', clamp((t - 2.3) * 4)); c.restore(); } rain(c, t, 120, W, H, .16);
 }

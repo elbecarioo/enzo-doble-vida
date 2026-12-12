@@ -1,5 +1,5 @@
 /* ============ Capítulos 2, 3, 4 y finales ============ */
-Object.assign(ACH, { lie: ['Detector humano', 'Pilla las tres mentiras a la primera'], miri: ['Encantador de serpientes', 'No asustes a Mirilin'], sombra: ['Sombra', 'Cruza el lago sin que te vean'], lancha: ['Capitán Enzo', 'Termina la persecución sin golpes'], casi: ['Caso casi cerrado', 'Acusa a quien no es'], fin: ['Doble vida', 'Descubre toda la verdad'] });
+Object.assign(ACH, { lie: ['Detector humano', 'Pilla las tres mentiras a la primera'], miri: ['Encantador de serpientes', 'No asustes a Mirilin'], sombra: ['Sombra', 'Cruza el lago sin que te vean'], lancha: ['Capitán Titochape', 'Termina la persecución sin golpes'], casi: ['Caso casi cerrado', 'Acusa a quien no es'], fin: ['Doble vida', 'Descubre toda la verdad'] });
 
 /* ---- escenarios ilustrados ---- */
 const Sc = {
@@ -72,7 +72,7 @@ function door() {
     if (!ok) return say('mente', flag('code') ? 'La hora en que se apagó el mundo… El reloj de la fábrica se paró a una hora *muy concreta*.' : 'Cuatro números. La pista tiene que estar en las paredes de este pasillo.', 'duda');
     Snd.mode = 'tense'; await shots([
       { d: 9, on() { Snd.rain(.3, 500); }, draw: (c, t) => still(c, 'cine_pasillo', t, { z: 1.12, dx: -5, lx: 520, ly: 640, rgb: '255,220,150' }), cap: [[.8, 'Detrás del 013 no había un piso. Había pantallas. Y en todas salía yo.', 4.6], [5.6, 'Y al fondo, alguien respiraba.', 3]] },
-      { d: 8, on() { Snd.hit(); }, draw: (c, t) => still(c, 'hugo777b', t, { z: 1.25, dz: -.018, rain: 70, lx: 300, ly: 430, rgb: '255,30,60', lr: 330 }), cap: [[1, '—¿Cuántas vidas te quedan, Enzo?', 3.4], [4.8, 'La gorra de mi moderador. El de confianza. El que tiene las llaves de todo.', 3]] },
+      { d: 8, on() { Snd.hit(); }, draw: (c, t) => still(c, 'hugo777b', t, { z: 1.25, dz: -.018, rain: 70, lx: 300, ly: 430, rgb: '255,30,60', lr: 330 }), cap: [[1, '—¿Cuántas vidas te quedan, Titochape?', 3.4], [4.8, 'La gorra de mi moderador. El de confianza. El que tiene las llaves de todo.', 3]] },
       { d: 6, draw(c, t) { c.fillStyle = grad(c, 0, H, '#101430', '#2b1230'); c.fillRect(0, 0, W, H); glow(c, 640, 360, 560, '229,48,60', .35); const im = IMG.i_prueba; if (im) { const h = 640 * (1 + sin(t * 2) * .005), w = im.width * 640 / im.height; c.drawImage(im, 640 - w / 2, 740 - h * outB(t * 1.5), w, h); } }, cap: [[.8, 'Huyó. Se dejó una memoria USB y mi guante.', 4.8]] }
     ]); endTalk(); S.known0 = 1; chapter(3);
   });
@@ -110,7 +110,7 @@ function usb() { return scene(async () => {
   }); setF('usb'); if (!scare) achieve('miri'); await say('mente', scare ? 'Conseguido. Mirilin me ha juzgado, pero me perdona.' : 'Ni ha pestañeado. Bueno, *las serpientes no pestañean*.'); await labDone(); }); }
 function audio() { return scene(async () => { if (flag('audio')) return say('mente', '«El embarcadero. La nave vieja. *No es hugo*».'); if (!flag('usb')) return say('mente', 'Necesito la memoria USB. Está debajo de *una pitón*. Cosas que pasan.', 'duda');
   await tune('Audio dañado', 'Haz coincidir tu onda roja con la señal azul para limpiar la voz.', 'Frecuencia', 'Amplitud', (c, t, a, b, q) => { c.fillStyle = '#0a0d22'; c.fillRect(0, 0, 640, 280); c.strokeStyle = '#ffffff10'; c.lineWidth = 1; for (let i = 0; i < 640; i += 32) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i, 280); c.stroke(); } for (const [k, da, db] of [['#3fa4ff', 0, 0], ['#ff4757', a, b]]) { c.strokeStyle = k; c.lineWidth = 4; c.beginPath(); for (let x = 0; x <= 640; x += 4) c.lineTo(x, 140 + sin(x * .035 * (1 + da * 1.6) + t * 3) * sin(x * .011) * 78 * (1 + db * 1.5) + (Math.random() - .5) * (1 - q) * 16); c.stroke(); } });
-  setF('audio'); await say('castu', '…Enzo, soy CASTU. *No es hugo*. Le robó la cuenta. Nos graba a todos…', 'susto'); await say('castu', '…la laguna, el embarcadero, la nave vieja. *No te fíes de tu calle*…', 'susto'); react('NO ES HUGO', 'perdón hugo, te juzgué'); await labDone(); }); }
+  setF('audio'); await say('castu', '…Titochape, soy CASTU. *No es hugo*. Le robó la cuenta. Nos graba a todos…', 'susto'); await say('castu', '…la laguna, el embarcadero, la nave vieja. *No te fíes de tu calle*…', 'susto'); react('NO ES HUGO', 'perdón hugo, te juzgué'); await labDone(); }); }
 
 /* ---- capítulo 4: lago ---- */
 const HID = [[500, 730], [1040, 1230], [1520, 1710], [2000, 2190], [2460, 2650]]; let lk = { x: 2900, c: 0, cp: 1290, warn: 0 };

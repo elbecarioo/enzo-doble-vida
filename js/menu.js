@@ -6,8 +6,8 @@ const Menu = {
   build() {
     const scraps = Array.from({ length: 6 }, (_, i) => `<div class="scrap" style="left:${640 + i * 115}px;animation-duration:${9 + i * 37 % 8}s;animation-delay:${-i * 1.9}s;scale:${.4 + i % 4 * .25}"></div>`).join('');
     $('#menu').innerHTML = `<div id="mArt" class="${CONFIG.portada}">${CONFIG.portada === 'calle' ? '<img class="fon" src="assets/calle.webp" alt="" draggable="false"><img class="per" src="assets/inv_prueba.webp" alt="" draggable="false">' : '<img src="assets/menu.webp" alt="" draggable="false">'}<svg viewBox="0 0 1585 992"><clipPath id="eye"><path d="M706 362L788 382Q784 420 744 421Q704 418 706 362ZM896 362L814 382Q820 420 860 421Q900 416 896 362Z"/></clipPath><g clip-path="url(#eye)"><rect x="690" y="332" width="225" height="92" fill="#e3a066"/></g></svg></div>${scraps}<div class="ink a"></div><div class="ink b"></div><div class="ink c"></div>
-      <h1 id="mTitle" aria-label="Enzo: Doble Vida"><span class="l1"></span><span class="l2"></span></h1>
-      <nav>${this.items.map(([a, l, s], k) => `<button data-a="${a}" data-l="${l}" aria-label="${l}" style="--k:${k}"><span class="lab">${l.toUpperCase()}</span><small>${s}</small></button>`).join('')}</nav><div id="mTick"><span>${this.news.join('   ///   ')}</span></div><p id="ded"></p>`; document.body.style.setProperty('--grain', Paper.grain()); Paper.put($('.l1'), 'ENZO', 250); Paper.put($('.l2'), 'Doble Vida', 130);
+      <h1 id="mTitle" aria-label="Titochape: Doble Vida"><span class="l1"></span><span class="l2"></span></h1>
+      <nav>${this.items.map(([a, l, s], k) => `<button data-a="${a}" data-l="${l}" aria-label="${l}" style="--k:${k}"><span class="lab">${l.toUpperCase()}</span><small>${s}</small></button>`).join('')}</nav><div id="mTick"><span>${this.news.join('   ///   ')}</span></div><p id="ded"></p>`; document.body.style.setProperty('--grain', Paper.grain()); Paper.put($('.l1'), 'TITOCHAPE', 190); Paper.put($('.l2'), 'Doble Vida', 130);
     $('#menu').querySelectorAll('nav button').forEach(b => { b.onmouseenter = () => this.sel(b); b.onfocus = () => this.sel(b); });
   },
   sel(b) {
@@ -30,7 +30,7 @@ let beat = 0;
 setInterval(() => {
   if (G.mode !== 'menu' || !OPT.fx || document.hidden || (Perf.low && ++beat % 3)) return; if (Menu.cur) Menu.cur.querySelectorAll('i').forEach(i => Paper.pose(i));
   // cada poco, una letra del título se cambia por otro recorte
-  if (++beat % 5 === 0) { const l = document.querySelectorAll('#mTitle i'), i = l[Math.random() * l.length | 0]; i.style.setProperty('--n', 0); Paper.pose(i); i.replaceChildren(Paper.letter(i.dataset.c, i.closest('.l1') ? 250 : 130)); i.style.animation = 'none'; void i.offsetWidth; i.style.animation = ''; }
+  if (++beat % 5 === 0) { const l = document.querySelectorAll('#mTitle i'), i = l[Math.random() * l.length | 0]; i.style.setProperty('--n', 0); Paper.pose(i); i.replaceChildren(Paper.letter(i.dataset.c, i.closest('.l1') ? 190 : 130)); i.style.animation = 'none'; void i.offsetWidth; i.style.animation = ''; }
 }, 240);
 addEventListener('keydown', e => {
   if (G.mode !== 'menu' || G.lock) return; const open = !$('#panel').classList.contains('hide'); if (open) { if (e.key === 'Escape') $('#panel [data-x]').click(); return; }
