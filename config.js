@@ -25,7 +25,7 @@ const CONFIG = {
   imagenes: {
     e_frente: 'assets/enzo_frente.webp', e_lado: 'assets/enzo_lado.webp', e_espalda: 'assets/enzo_espalda.webp',
     c_normal: 'assets/cara_normal.webp', c_serio: 'assets/cara_serio.webp', c_duda: 'assets/cara_duda.webp', c_susto: 'assets/cara_susto.webp',
-    i_stream: 'assets/inv_stream.webp', i_prueba: 'assets/inv_prueba.webp',
+    i_stream: 'assets/directo.webp', i_prueba: 'assets/inv_prueba.webp',
     calle: 'assets/calle.webp', almacen: 'assets/almacen.webp', pasillo: 'assets/pasillo.webp', lago: 'assets/lago.webp', lab: 'assets/laboratorio.webp',
     cine_guantes: 'assets/cine_guantes.webp', cine_pasillo: 'assets/cine_pasillo.webp', hugo777b: 'assets/cine_hugo.webp', mirilin: 'assets/cine_mirilin.webp'
   }
