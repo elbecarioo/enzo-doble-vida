@@ -11,25 +11,28 @@ const fuera = (c, x, y, m) => { if (c !== X) return false; const q = c.getTransf
 drawProp = (c, p, t) => { if (!fuera(c, p.x + p.w / 2, p.y + p.d / 2, 230)) _drawProp(c, p, t); };
 chibiOut = (c, S, x, y, sc, ...r) => { if (!fuera(c, x, y, 150 * sc)) _chOut(c, S, x, y, sc, ...r); };
 
+// sin tarjeta gráfica (aceleración desactivada) el navegador dibuja con el procesador: modo ligero
+const sinGPU = (() => { try { const g = document.createElement('canvas').getContext('webgl'); if (!g) return true; const e = g.getExtension('WEBGL_debug_renderer_info'), n = g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER); const x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return /basic render|swiftshader|llvmpipe|software/i.test(n); } catch { return true; } })();
 const Perf = {
+  soft: sinGPU,
   // espera a que estén las ilustraciones antes de empezar
   async listo() { const total = Object.keys(CONFIG.imagenes).length + 26; for (let i = 0; i < 160 && Object.keys(IMG).length < total; i++) { if (i === 2) { const t = $('#tip'); t.textContent = 'Revelando las fotos del caso…'; t.classList.add('on'); } await wait(100); } $('#tip').classList.remove('on'); },
-  low: false, auto: 1.25, ms: 16, n: 0, sum: 0, bad: 0, fps: 60,
+  low: false, auto: sinGPU ? .85 : 1.25, ms: 16, n: 0, sum: 0, bad: 0, lento: 0, fps: 60,
   cap() { const b = Math.min(stage.getBoundingClientRect().width / W * devicePixelRatio, 2); return Math.max(.5, Math.min(b, { alta: 2, media: 1.1, baja: .7, auto: this.auto }[OPT.q] || 1.25)); },
-  apply() { const r = this.cap(); this.low = r < .85; X.imageSmoothingQuality = this.low ? 'low' : 'medium'; if (abs(r - RS) > .02 || cv.width !== Math.round(W * r)) { RS = r; cv.width = Math.round(W * r); cv.height = Math.round(H * r); } document.body.classList.toggle('low', this.low); },
+  apply() { const r = this.cap(); this.low = OPT.q === 'baja' || (OPT.q === 'auto' && (this.soft || r < .7)); X.imageSmoothingQuality = this.low ? 'low' : 'medium'; if (abs(r - RS) > .02 || cv.width !== Math.round(W * r)) { RS = r; cv.width = Math.round(W * r); cv.height = Math.round(H * r); } document.body.classList.toggle('low', this.low); },
   // en automático baja la resolución si el ordenador no llega a 50 fps
-  mide(el) { if (el > 250 || document.hidden) return; this.sum += el; if (++this.n < 40) return; this.ms = this.sum / this.n; this.fps = Math.round(1000 / this.ms); this.n = this.sum = 0; const f = $('#fps'); if (OPT.fps && f) f.textContent = this.fps + ' fps'; if (OPT.q !== 'auto' || G.mode === 'menu') return; if (this.ms > 20) { if (++this.bad > 1 && this.auto > .55) { this.auto = Math.max(.55, Math.min(this.auto, RS) * .8); this.bad = 0; this.apply(); } } else this.bad = 0; }
+  mide(el) { if (el > 250 || document.hidden) return; this.sum += el; if (++this.n < 40) return; this.ms = this.sum / this.n; this.fps = Math.round(1000 / this.ms); this.n = this.sum = 0; const f = $('#fps'); if (OPT.fps && f) f.textContent = this.fps + ' fps'; if (OPT.q !== 'auto') return; if (!this.low && this.ms > 30 && ++this.lento > 1) { this.soft = true; this.auto = Math.min(this.auto, .85); this.apply(); return; } if (G.mode === 'menu') return; if (this.ms > (this.low ? 39 : 20)) { if (++this.bad > 1 && this.auto > .55) { this.auto = Math.max(.55, Math.min(this.auto, RS) * .8); this.bad = 0; this.apply(); } } else this.bad = 0; }
 };
 fit = () => { const s = Math.min(innerWidth / W, innerHeight / H); stage.style.transform = `translate(${-W * s / 2}px,${-H * s / 2}px) scale(${s})`; Perf.apply(); };
 addEventListener('resize', () => fit());
 
 let ult = performance.now(), nf = 0; const pctx = $('#port').getContext('2d');
 frame = now => {
-  requestAnimationFrame(frame); const el = now - ult; if (el < 14.5) return; ult = now; Perf.mide(el); if (G.paused || document.hidden) return;
+  requestAnimationFrame(frame); const el = now - ult; if (el < (Perf.low ? 29 : 14.5)) return; ult = now; Perf.mide(el); if (G.paused || document.hidden) return;
   const dt = Math.min(.05, el / 1000), m = G.mode, tapa = !$('#panel').classList.contains('hide') || !!document.getElementById('guide'); G.t += dt; nf++; const t = G.t;
   // con un diálogo abierto se alternan fondo y retrato; con un panel encima el fondo se congela
-  const pinta = !(tapa && m !== 'mini' && m !== 'cine') && !(D.on && nf % 2); X.setTransform(RS, 0, 0, RS, 0, 0); X.globalAlpha = 1; X.globalCompositeOperation = 'source-over';
-  if (m === 'cine' && G.cine) drawCine(dt); else if (m === 'play') { update(dt); if (pinta) world(t); } else if (m === 'scene') { Sc.update(dt); if (pinta) Sc.draw(t); } else if (m === 'mini' && !tapa) G.mini(dt, t); else if (m === 'menu' && !tapa) Menu.tick();
-  if (D.on && nf % 2) { pctx.setTransform(2, 0, 0, 2, 0, 0); portrait(pctx, D.who, t, D.talk, D.mood); } if (G.pd) G.pd(t);
+  const pinta = !(tapa && m !== 'mini' && m !== 'cine') && !(D.on && (Perf.low ? nf % 3 : nf % 2)); X.setTransform(RS, 0, 0, RS, 0, 0); X.globalAlpha = 1; X.globalCompositeOperation = 'source-over';
+  if (m === 'cine' && G.cine) drawCine(dt); else if (m === 'play') { update(dt); if (pinta) world(t); } else if (m === 'scene') { Sc.update(dt); if (pinta) Sc.draw(t); } else if (m === 'mini' && !tapa) G.mini(dt, t); else if (m === 'menu' && !tapa && !Perf.low) Menu.tick();
+  if (D.on && (Perf.low ? nf % 3 : nf % 2)) { pctx.setTransform(2, 0, 0, 2, 0, 0); portrait(pctx, D.who, t, D.talk, D.mood); } if (G.pd) G.pd(t);
 };
 requestAnimationFrame(t => frame(t));

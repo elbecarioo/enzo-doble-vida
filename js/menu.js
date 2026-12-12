@@ -28,7 +28,7 @@ Menu.build();
 // las letras del elemento elegido se recortan de nuevo, como stop motion
 let beat = 0;
 setInterval(() => {
-  if (G.mode !== 'menu' || !OPT.fx || document.hidden) return; if (Menu.cur) Menu.cur.querySelectorAll('i').forEach(i => Paper.pose(i));
+  if (G.mode !== 'menu' || !OPT.fx || document.hidden || (Perf.low && ++beat % 3)) return; if (Menu.cur) Menu.cur.querySelectorAll('i').forEach(i => Paper.pose(i));
   // cada poco, una letra del título se cambia por otro recorte
   if (++beat % 5 === 0) { const l = document.querySelectorAll('#mTitle i'), i = l[Math.random() * l.length | 0]; i.style.setProperty('--n', 0); Paper.pose(i); i.replaceChildren(Paper.letter(i.dataset.c, i.closest('.l1') ? 250 : 130)); i.style.animation = 'none'; void i.offsetWidth; i.style.animation = ''; }
 }, 240);

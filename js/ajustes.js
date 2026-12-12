@@ -6,7 +6,7 @@ const Cfg = {
   el: null,
   aplica(k) {
     store.set('opt', OPT); Snd.vol(OPT.mus, OPT.sfx); show('#chat', OPT.chat && ['play', 'scene'].includes(G.mode)); show('#fps', OPT.fps); stage.classList.toggle('nofx', !OPT.fx);
-    if (k === 'q') { Perf.auto = 1.25; Perf.apply(); } if (k === 'help' && OPT.help) try { Object.keys(localStorage).filter(x => x.startsWith('enzo_g_')).forEach(x => localStorage.removeItem(x)); } catch { }
+    if (k === 'q') { Perf.soft = sinGPU; Perf.lento = 0; Perf.auto = sinGPU ? .85 : 1.25; Perf.apply(); } if (k === 'help' && OPT.help) try { Object.keys(localStorage).filter(x => x.startsWith('enzo_g_')).forEach(x => localStorage.removeItem(x)); } catch { }
   },
   abre() {
     if (this.el) return; const juego = G.mode !== 'menu'; if (juego) { G.paused = true; keys.clear(); if (Snd.ctx) Snd.ctx.suspend(); }
