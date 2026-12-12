@@ -52,3 +52,10 @@ kbd{border-radius:0;background:var(--tinta);color:#fff}
 #toasts div{border-radius:0;background:var(--grain),#ffcf4d;border:4px solid var(--tinta);box-shadow:6px 7px 0 #05060d}
 #card small{font:700 24px "Courier New",monospace;color:#f3e8d8}#card b{color:#f3e8d8;text-shadow:6px 6px 0 #e5303c}
 .hoja .seg,.muestra{border-radius:0}#skip{font-family:"Courier New",monospace}#mArt.calle svg{display:none}#mArt.calle .fon{object-fit:cover;animation:none;filter:brightness(.8)}#mArt.calle .per{left:390px;top:auto;bottom:24px;width:auto;height:690px;filter:drop-shadow(0 0 2px #05060d) drop-shadow(0 18px 24px #05060dcc)}
+/* modo ligero: nada que obligue a repintar la pantalla entera */
+.low #mArt,.low .ink,.low #mTick span,.low #c{will-change:auto}
+.low #mArt rect,.low #mArt img,.low #mArt svg{animation:none}
+.low #mTick span{animation:none;padding-left:40px}
+.low #txt span{animation:none}.low #port,.low #box{animation:none}
+.low .itg>canvas,.low #board svg,.low #mArt .per{filter:none}
+.low #chat header i,.low #bAct{animation:none}.low .stamp.go2{animation-duration:.2s}
