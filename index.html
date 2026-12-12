@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ENZO: Doble Vida</title>
+<meta name="description" content="Seis desapariciones, una noche y demasiados vecinos despiertos. Aventura de misterio para navegador.">
+<link rel="preload" as="image" href="assets/menu.webp">
+<meta name="theme-color" content="#05060f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230a0b1c'/><g fill='%23e5303c'><circle cx='8' cy='9' r='3'/><rect x='5' y='13' width='6' height='10' rx='2'/></g><g fill='%23fff'><circle cx='24' cy='9' r='3'/><rect x='21' y='13' width='6' height='10' rx='2'/></g><path d='M12 11l8 10M12 21l8-10M12 16h8' stroke='%23ffcf4d' stroke-width='1.6'/></svg>">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="menu.css">
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="c"></canvas>
+  <div id="vig"></div>
+  <div class="bar top"></div><div class="bar bot"></div>
+  <p id="cap" aria-live="polite"></p>
+  <button id="skip" class="hide">Saltar</button>
+
+  <div id="hud" class="hide">
+    <div id="obj"><small>Objetivo</small><b></b></div>
+    <div id="meter"><small>Instinto</small><div><i></i></div></div>
+    <div id="count"></div>
+    <div id="btns">
+      <button id="bUv" class="hide">Luz UV <kbd>F</kbd></button>
+      <button id="bAct" class="hide"></button>
+      <button id="bHelp">Pista <kbd>H</kbd></button>
+      <button id="bPause" aria-label="Pausa">II</button>
+    </div>
+  </div>
+  <div id="chat" class="hide"><header><i></i>EN DIRECTO<span id="view"></span></header><div id="msgs"></div></div>
+
+  <div id="dlg" class="hide">
+    <canvas id="port" width="800" height="880"></canvas>
+    <div id="box"><div id="who"></div><div id="txt"></div><div id="next"></div></div>
+    <div id="opts"></div>
+  </div>
+
+  <div id="menu" class="hide"></div>
+  <div id="panel" class="hide"></div>
+  <div id="wipe"><b></b><b></b><b></b></div>
+  <div id="card"><small></small><b></b></div>
+
+  <div id="fps" class="hide"></div>
+  <div id="tip" role="status"></div>
+  <div id="toasts"></div>
+  <div id="flash"></div>
+  <div id="fade"></div>
+</div>
+<script src="config.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/art.js"></script>
+<script src="js/game.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/actores.js"></script>
+<script src="js/story.js"></script>
+<script src="js/guion.js"></script>
+<script src="js/paper.js"></script>
+<script src="js/ayudas.js"></script>
+<script src="js/rendimiento.js"></script>
+<script src="js/ajustes.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>
